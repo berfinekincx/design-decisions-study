@@ -1,0 +1,256 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Oda Yerleşim Çalışması</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: the participant-facing study page
+   IDEA an architect's cut-away axonometric the participant furnishes with rooms
+   PICTURE the flat cut at sill height in its surroundings, rooms appearing on the floor as placed
+   COLOUR paper white, graphite, muted greys, blueprint blue for glass and placed rooms, red for AI feedback
+   TYPE Archivo + Inter
+   LAYOUT laptop: drawing left 60%, steps right; phone: title, drawing, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141a);--ink:light-dark(#15191f,#e8ecf1);--mute:light-dark(#5b6470,#9aa4b1);--line:light-dark(#d9dee5,#2a313b);--panel:light-dark(#f4f6f9,#171c24);--blue:light-dark(#1f5fd6,#6fa0ff);--blueT:light-dark(#dbe6fc,#1e3157);--red:light-dark(#c8341f,#ff7a63);--redT:light-dark(#fdece9,#3a1d18);--ground:light-dark(#eef0f2,#1a1f27);--road:light-dark(#c9ced5,#3a414c);--walk:light-dark(#dde1e6,#2b313a);--green:light-dark(#cfdcc8,#2c3a2c);--floor:light-dark(#ffffff,#202733);--fix:light-dark(#e3e6ea,#2a313b);--wt:light-dark(#2a3038,#cfd6df);--ws:light-dark(#b9c0c9,#4a5260);--we:light-dark(#d3d8de,#5b6473);--bt:light-dark(#e8ebee,#323a46);--bs:light-dark(#cfd4da,#3c4552);--be:light-dark(#dfe3e7,#465061);--sun:light-dark(#d08a12,#f0b43c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font:700 clamp(30px,4vw,44px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--panel)}
+.seg button{border:0;background:none;font:500 14px Inter;color:var(--mute);padding:8px 12px;border-radius:7px;cursor:pointer}
+.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;margin-top:18px;align-items:start}
+.fig{position:relative;height:min(62vw,600px);min-height:320px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ptag{font:600 14px Inter;color:var(--mute);margin:0 0 8px}
+.side{display:flex;flex-direction:column;gap:14px}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps span{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--panel);color:var(--mute)}
+.steps span.on{background:var(--blue);color:#fff}
+.steps span.done{color:var(--ink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font:600 20px/1.2 Archivo,sans-serif;margin:0 0 8px}
+.card p{margin:0 0 10px}
+.brief{border-left:3px solid var(--blue);padding-left:12px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter;padding:10px 14px;border-radius:10px;cursor:pointer;min-height:44px}
+.chip.sel{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.chip.used{opacity:.45}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 0}
+label{display:block;font-weight:500;font-size:14px;margin:12px 0 6px}
+input[type=text]{width:100%;font:16px Inter;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.likert{display:flex;gap:6px}
+.likert button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:500 15px Inter;cursor:pointer}
+.likert button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.go{margin-top:14px;width:100%;min-height:48px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:600 16px Inter;cursor:pointer}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.ai{background:var(--redT);border:1px solid color-mix(in srgb,var(--red) 35%,transparent);border-radius:12px;padding:14px}
+.ai b{color:var(--red);display:block;font-size:14px;margin-bottom:4px}
+.note{font-size:13px;color:var(--mute);border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute)}
+.chg{color:var(--red);font-weight:600}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:12px 0}.consent input{width:22px;height:22px;margin-top:2px;flex:none}
+select{width:100%;font:16px Inter;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{width:100%;font:14px/1.4 ui-monospace,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:140px}
+.res{margin-top:28px}
+.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+</style>
+
+</head><body>
+<div class="band">
+  <h1>Oda yerleşim çalışması</h1>
+  <p class="sub">Mimari kararlar üzerine kısa bir doktora çalışması. Üç kısa tur, yaklaşık 8 ile 10 dakika.</p>
+  <div class="grid">
+    <div>
+      <p class="ptag" id="ptag"></p>
+      <div class="fig"><svg id="ax" role="img" aria-label="Dairenin aksonometrik çizimi"></svg></div>
+      <p class="hint">Daire pencere hizasından kesilmiş, yukarıdan bakılıyor. Mavi çizgiler pencere, duvardaki boşluklar kapı. Bütün bölgeler yaklaşık 22 m² ve hepsine ortadaki holden girilir.</p>
+    </div>
+    <div class="side">
+      <div class="steps" id="steps"></div>
+      <div class="card" id="panel"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const ROOMS=['Mutfak','Salon','Yatak odası'];
+const P=[{
+  name:'1. daire',
+  zones:{A:[0,0,5,4.5],B:[7,0,5,4.5],C:[0,4.5,5,4.5],D:[7,4.5,5,4.5]},
+  adj:[['A','C'],['B','D']],
+  fix:{Banyo:[5,0,2,3],Hol:[5,3,2,6]},
+  walls:{h:[[0,0,12,[[1,4,'w'],[5.6,6.4,'w'],[8,11,'w']]],[9,0,12,[[1,4,'w'],[5.6,6.4,'d'],[8,11,'w']]],[4.5,0,5,[]],[4.5,7,12,[]],[3,5,7,[[5.6,6.4,'d']]]],
+         v:[[0,0,9,[[1,3.5,'w'],[5.5,8,'w']]],[12,0,9,[[1,3.5,'w'],[5.5,8,'w']]],[5,0,9,[[3.3,4.2,'d'],[5.2,6.1,'d']]],[7,0,9,[[3.3,4.2,'d'],[5.2,6.1,'d']]]]},
+  context(q){let g='';
+    g+=q.quad(-6,-4,23,3.2,'var(--road)')+q.quad(-6,-.8,23,.8,'var(--walk)')+q.quad(-6,-5,23,1,'var(--walk)')+q.dash(-6,17,-2.4);
+    g+=q.quad(-5,9.4,11,5,'var(--green)')+q.quad(-5,0,4.6,9.4,'var(--green)');
+    g+=q.quad(7.2,9.4,9.3,5,'var(--road)')+q.quad(5.4,9,1.6,6,'var(--walk)');
+    g+=q.box(1,-9.6,12,4.2,0,9,'var(--bt)','var(--bs)','var(--be)')+q.windows(1,-5.4,3,5);
+    return g;},
+  front(q){return q.box(8.6,12.3,1.4,2.1,0,.9,'var(--bt)','var(--bs)','var(--be)')+q.box(13.4,12.3,1.4,2.1,0,.9,'var(--bt)','var(--bs)','var(--be)');},
+  labels:[[14.5,-2.4,0,'Sokak'],[7,-7.5,9.4,'Komşu bina, 3 kat'],[-3.5,9.8,0,'Bahçe'],[12,10.6,0,'Otopark'],[6.2,10.4,0,'giriş']]
+},{
+  name:'2. daire',
+  zones:{K:[0,0,5,4.5],L:[7,0,5,4.5],M:[0,4.5,5,4.5],N:[7,4.5,5,4.5]},
+  adj:[['K','M'],['L','N']],
+  fix:{Banyo:[5,0,2,3],Hol:[5,3,2,6]},
+  walls:{h:[[0,0,12,[[1,4,'w'],[5.6,6.4,'w'],[8,11,'w']]],[9,0,12,[[1,4,'w'],[5.6,6.4,'d'],[8,11,'w']]],[4.5,0,5,[]],[4.5,7,12,[]],[3,5,7,[[5.6,6.4,'d']]]],
+         v:[[0,0,9,[[1,3.5,'w'],[5.5,8,'w']]],[12,0,9,[[1,3.5,'w'],[5.5,8,'w']]],[5,0,9,[[3.3,4.2,'d'],[5.2,6.1,'d']]],[7,0,9,[[3.3,4.2,'d'],[5.2,6.1,'d']]]]},
+  context(q){let g='';
+    g+=q.quad(-6,-4,23,3.2,'var(--road)')+q.quad(-6,-.8,23,.8,'var(--walk)')+q.quad(-6,-5,23,1,'var(--walk)')+q.dash(-6,17,-2.4);
+    g+=q.quad(6,9.4,11,5,'var(--green)')+q.quad(12.4,0,4.6,9.4,'var(--green)');
+    g+=q.quad(-4.5,9.4,9.3,5,'var(--road)')+q.quad(5,9,1.6,6,'var(--walk)');
+    g+=q.box(-1,-9.6,6,4.2,0,6,'var(--bt)','var(--bs)','var(--be)')+q.windows(-1,-5.4,2,2);
+    g+=q.box(7.5,-9.6,6,4.2,0,6,'var(--bt)','var(--bs)','var(--be)')+q.windows(7.5,-5.4,2,2);
+    return g;},
+  front(q){return q.box(2,12.3,1.4,2.1,0,.9,'var(--bt)','var(--bs)','var(--be)')+q.box(-2.8,12.3,1.4,2.1,0,.9,'var(--bt)','var(--bs)','var(--be)');},
+  labels:[[-2.5,-2.4,0,'Cadde'],[6.2,-7.5,6.4,'Komşu binalar, 2 kat'],[14.7,4.5,0,'Park'],[0,10.6,0,'Otopark'],[5.8,10.4,0,'giriş']]
+}];
+const BRIEF='Bu dairede iki kişi yaşıyor. Biri gece çalışıyor ve gündüz uyuyor, diğeri sabah erken kalkıp akşam eve dönüyor. Birbirlerini günde birkaç saat görüyorlar.';
+const BRIEF3='Bir yıl sonra aynı iki kişi başka bir daireye taşınıyor. Çalışma saatleri aynı.';
+const S={group:Math.random()<.5?'ai':'kontrol',step:0,sel:null,p:[{},{},{}],r:['','',''],c:[0,0,0],t:[0,0,0],t0:0,bg:{status:'',years:'',ai:''},ok:false,started:new Date().toISOString(),code:'K-'+String(Math.floor(1000+Math.random()*9000))};
+const STEPS=['Bilgi','1. tur','Ara','2. tur','3. tur','Bitti'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const RI={1:0,3:1,4:2};
+const ri=()=>RI[S.step];
+const playing=()=>ri()!==undefined;
+const plan=()=>S.step===4?P[1]:P[0];
+const zoneOf=(pl,room)=>Object.keys(pl).find(z=>pl[z]===room);
+const adj=(pp,a,b)=>pp.adj.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScCX_gAwxp4x0LITWdwJhMyoAdgeneCxlfO2elfXfhSqgVlzg/viewform';
+const EN={code:1410088474,group:1334431400,status:139976036,years:1557788,ai:770448625,r:[136735830,908922641,2067708935]};
+
+function feedback(pl){
+  const k=zoneOf(pl,'Mutfak'),s=zoneOf(pl,'Salon'),y=zoneOf(pl,'Yatak odası');
+  if(y==='C'&&s!=='C')return 'Bahçeye bakan, sokaktan en uzak bölgeyi uyumak için kullanıyorsun. İki kişinin birlikte geçirebildiği birkaç saat, bahçeyi hiç görmeyen bir salonda geçecek.';
+  if(s==='C'&&(y==='A'||y==='B'))return 'Yatak odası sokak cephesinde. Gündüz uyuyan biri için sokağın en kalabalık saatleri, tam da uyku saatleri olacak.';
+  if(y==='D')return 'Yatak odası girişe ve otoparka bitişik. Akşam eve dönen kişinin sesleri ve gündüz araç trafiği, uyuyan kişiye doğrudan ulaşır.';
+  if(adj(P[0],k,y))return 'Yatak odası mutfakla duvar paylaşıyor. Sabah erken kalkan kişi kahvaltı hazırlarken, gündüz uyuyan kişinin uykusu bölünebilir.';
+  if(k==='C')return 'Bahçeye bakan, evin en sessiz ve güneşli bölgesini mutfağa ayırdın. İki kişinin birlikte geçirebildiği birkaç saatin çoğu ise salonda geçecek.';
+  if(!pl.C)return 'Bahçeye bakan bölge boş kalıyor. Bu iki kişinin evde en çok neye ihtiyacı olduğunu yeniden düşünmek isteyebilirsin.';
+  return 'Mutfak ile salon arasında hol var. Sabah erken kalkan kişi kahvaltısını hazırlarken, gece çalışan kişi uyumadan önce aynı ortak alanlardan geçecek.';
+}
+
+function draw(){
+  const s=$('ax'),pp=plan(),W=s.clientWidth,H=s.clientHeight,c=Math.cos(Math.PI/6);
+  const raw=(x,y,z)=>[(x-y)*c,(x+y)*.5-z];
+  const pts=[[-6,-10,0],[17,-10,0],[17,15,0],[-6,15,0],[2,-9,9],[20,10,3],[8,22,5],[-7,12,3]].map(p=>raw(...p));
+  const mnX=Math.min(...pts.map(p=>p[0])),mxX=Math.max(...pts.map(p=>p[0])),mnY=Math.min(...pts.map(p=>p[1])),mxY=Math.max(...pts.map(p=>p[1]));
+  const k=Math.min((W-24)/(mxX-mnX),(H-24)/(mxY-mnY)),ox=(W-(mxX-mnX)*k)/2-mnX*k,oy=(H-(mxY-mnY)*k)/2-mnY*k;
+  const XY=(x,y,z=0)=>{const[a,b]=raw(x,y,z);return[ox+a*k,oy+b*k]};
+  const P_=(x,y,z=0)=>XY(x,y,z).map(v=>v.toFixed(1)).join(',');
+  const poly=(arr,f,extra='')=>`<polygon points="${arr.map(p=>P_(...p)).join(' ')}" fill="${f}" ${extra}/>`;
+  const q={
+    quad:(x,y,w,d,f,z=0,extra='')=>poly([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]],f,extra),
+    box:(x,y,w,d,z0,z1,t,so,e)=>poly([[x,y+d,z0],[x+w,y+d,z0],[x+w,y+d,z1],[x,y+d,z1]],so)+poly([[x+w,y,z0],[x+w,y+d,z0],[x+w,y+d,z1],[x+w,y,z1]],e)+poly([[x,y,z1],[x+w,y,z1],[x+w,y+d,z1],[x,y+d,z1]],t),
+    dash:(x0,x1,y)=>{let g='';for(let x=x0+.5;x<x1;x+=2.2){const[a,b]=XY(x,y),[c2,d]=XY(x+1.1,y);g+=`<line x1="${a}" y1="${b}" x2="${c2}" y2="${d}" stroke="var(--bg)" stroke-width="2"/>`;}return g;},
+    dashV:(x,y0,y1)=>{let g='';for(let y=y0+.5;y<y1;y+=2.2){const[a,b]=XY(x,y),[c2,d]=XY(x,y+1.1);g+=`<line x1="${a}" y1="${b}" x2="${c2}" y2="${d}" stroke="var(--bg)" stroke-width="2"/>`;}return g;},
+    windows:(x0,y,fl,n)=>{let g='';for(let i=0;i<n;i++)for(let f=0;f<fl;f++)g+=poly([[x0+.8+i*2.3,y,f*3+1],[x0+2+i*2.3,y,f*3+1],[x0+2+i*2.3,y,f*3+2.2],[x0+.8+i*2.3,y,f*3+2.2]],'var(--be)','stroke="var(--ws)"');return g;}
+  };
+  const pl=S.step===0?{}:S.step===5?S.p[1]:(S.p[ri()]||{}),click=playing();
+  let g=q.quad(-6,-10,23,25,'var(--ground)')+pp.context(q);
+  g+=q.quad(0,0,12,9,'var(--floor)');
+  for(const z in pp.zones){const[x,y,w,d]=pp.zones[z];g+=q.quad(x,y,w,d,pl[z]?'var(--blueT)':'var(--floor)',0,`data-z="${z}" style="cursor:${click?'pointer':'default'}"`);}
+  for(const f in pp.fix){const[x,y,w,d]=pp.fix[f];g+=q.quad(x,y,w,d,'var(--fix)');}
+  const H1=1.2,SILL=.9,T=.2,walls=[];
+  function seg(a,b,cuts,put){let p=a;[...cuts].sort((m,n)=>m[0]-n[0]).forEach(([c1,c2,ty])=>{if(c1>p)put(p,c1,0,H1);if(ty==='w'){put(c1,c2,0,SILL);put(c1,c2,SILL,H1,true);}p=c2;});if(b>p)put(p,b,0,H1);}
+  pp.walls.h.forEach(([y,x1,x2,cuts])=>seg(x1,x2,cuts,(a,b,z0,z1,gl)=>walls.push({x:a,y:y-T/2,w:b-a,d:T,z0,z1,gl})));
+  pp.walls.v.forEach(([x,y1,y2,cuts])=>seg(y1,y2,cuts,(a,b,z0,z1,gl)=>walls.push({x:x-T/2,y:a,w:T,d:b-a,z0,z1,gl})));
+  walls.sort((m,n)=>(m.x+m.w/2+m.y+m.d/2)-(n.x+n.w/2+n.y+n.d/2)||m.z0-n.z0);
+  for(const w of walls)g+=w.gl?q.box(w.x,w.y,w.w,w.d,w.z0,w.z1,'var(--blue)','color-mix(in srgb,var(--blue) 55%,var(--bg))','color-mix(in srgb,var(--blue) 40%,var(--bg))'):q.box(w.x,w.y,w.w,w.d,w.z0,w.z1,'var(--wt)','var(--ws)','var(--we)');
+  g+=pp.front(q);
+  const txt=(x,y,z,t,size=13,fill='var(--mute)',wt=400,extra='')=>{const[a,b]=XY(x,y,z);return `<text x="${a}" y="${b}" text-anchor="middle" font-size="${size}" font-weight="${wt}" fill="${fill}" ${extra}>${t}</text>`};
+  for(const z in pp.zones){const[x,y,w,d]=pp.zones[z],room=pl[z];
+    g+=txt(x+w/2,y+d/2,0,z,room?13:20,room?'var(--mute)':'var(--ink)',700,'style="pointer-events:none"');
+    if(room)g+=txt(x+w/2,y+d/2+1.1,0,esc(room),16,'var(--blue)',700,'style="pointer-events:none"');}
+  for(const f in pp.fix){const[x,y,w,d]=pp.fix[f];g+=txt(x+w/2,y+d/2,0,f,12);}
+  for(const[x,y,z,l]of pp.labels)g+=txt(x,y,z,l);
+  const sp=[[20,10,3],[8,22,5],[-7,12,3]].map(p=>XY(...p));
+  const cx=2*sp[1][0]-(sp[0][0]+sp[2][0])/2,cy=2*sp[1][1]-(sp[0][1]+sp[2][1])/2;
+  g+=`<path d="M${sp[0][0]} ${sp[0][1]} Q ${cx} ${cy} ${sp[2][0]} ${sp[2][1]}" fill="none" stroke="var(--sun)" stroke-width="2" stroke-dasharray="5 6"/>`;
+  [[0,'sabah (doğu)'],[1,'öğle (güney)'],[2,'akşam (batı)']].forEach(([i,l])=>{const[a,b]=sp[i];g+=`<circle cx="${a}" cy="${b}" r="7" fill="var(--sun)"/><text x="${a}" y="${b+22}" text-anchor="middle" font-size="12" fill="var(--sun)" font-weight="600">${l}</text>`;});
+  const[na,nb]=XY(16,-7.5),[nc,nd]=XY(16,-10);
+  g+=`<line x1="${na}" y1="${nb}" x2="${nc}" y2="${nd}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/><text x="${nc+6}" y="${nd-4}" font-size="14" font-weight="700" fill="var(--ink)">K</text>`;
+  s.innerHTML=`<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--ink)"/></marker></defs><style>text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,sans-serif}</style>`+g;
+  s.querySelectorAll('[data-z]').forEach(el=>el.onclick=()=>place(el.dataset.z));
+}
+
+function place(z){
+  if(!playing())return;const pl=S.p[ri()];
+  if(S.sel){const old=zoneOf(pl,S.sel);if(old)delete pl[old];pl[z]=S.sel;S.sel=ROOMS.find(r=>!zoneOf(pl,r))||null;}
+  else if(pl[z]){S.sel=pl[z];delete pl[z];}
+  render();
+}
+const ready=i=>Object.keys(S.p[i]).length===3&&S.r[i].trim()&&S.c[i];
+const bgReady=()=>S.ok&&S.bg.status&&S.bg.ai;
+
+function roundText(i){
+  return ROOMS.map(r=>r+' '+(zoneOf(S.p[i],r)||'-')).join(' | ')+' | güven '+S.c[i]+' | '+Math.round(S.t[i]/1000)+' sn | '+S.r[i].trim();
+}
+function formUrl(){
+  const q=new URLSearchParams({usp:'pp_url'});
+  q.set('entry.'+EN.code,S.code);q.set('entry.'+EN.group,S.group);q.set('entry.'+EN.status,S.bg.status);q.set('entry.'+EN.years,S.bg.years);q.set('entry.'+EN.ai,S.bg.ai);
+  EN.r.forEach((id,i)=>q.set('entry.'+id,roundText(i)));
+  return FORM+'?'+q.toString();
+}
+
+function roundPanel(i){
+  const pl=S.p[i];
+  const chips=ROOMS.map(r=>`<button class="chip ${S.sel===r?'sel':''} ${zoneOf(pl,r)?'used':''}" data-r="${esc(r)}">${esc(r)}</button>`).join('');
+  const lik=[1,2,3,4,5].map(n=>`<button data-c="${n}" class="${S.c[i]===n?'on':''}">${n}</button>`).join('');
+  const head=['1. tur','2. tur','3. tur: yeni daire'][i];
+  const intro=i===1?'<p>Aynı görev, bir kez daha. İlk düzenin ekranda görünmüyor; aynısını da kurabilirsin, değiştirebilirsin de.</p>':'';
+  return `<h2>${head}</h2>${intro}<p class="brief">${i===2?BRIEF3+' '+BRIEF:BRIEF}</p>
+  <div class="chips">${chips}</div><p class="hint">Bir oda seç, sonra çizimde bir bölgenin zeminine dokun. Yerleştirdiğin odaya tekrar dokunursan geri alırsın. Bir bölge boş kalacak.</p>
+  <label for="reason">Bu düzenin en önemli sebebi neydi? Tek cümle.</label><input type="text" id="reason" value="${esc(S.r[i])}" autocomplete="off">
+  <label>Kararından ne kadar eminsin? (1 hiç, 5 çok)</label><div class="likert">${lik}</div>
+  <button class="go" id="next" ${ready(i)?'':'disabled'}>${i===2?'Bitir':'Devam'}</button>`;
+}
+
+function render(){
+  const pp=plan();
+  $('ptag').textContent=pp.name+(S.step===4?' · aynı kişiler, yeni ev':'');
+  $('steps').innerHTML=STEPS.map((t,i)=>`<span class="${i===S.step?'on':i<S.step?'done':''}">${t}</span>`).join('');
+  const PN=$('panel');let h='';
+  if(S.step===0){
+    const o=(id,arr,v)=>`<select id="${id}"><option value="">Seç</option>${arr.map(a=>`<option ${a===v?'selected':''}>${a}</option>`).join('')}</select>`;
+    h=`<h2>Merhaba</h2><p>Bu çalışmada bir dairenin odalarını yerleştireceksin. Üç kısa tur var; doğru ya da yanlış cevap yok, senin yorumunu merak ediyoruz.</p>
+    <p class="hint">Cevapların adın olmadan, bir katılımcı koduyla kaydedilir ve yalnızca bu çalışmada kullanılır. İstediğin an sayfayı kapatıp çıkabilirsin; bitirmeden çıkarsan hiçbir şey kaydedilmez.</p>
+    <label for="st">Şu an</label>${o('st',['Mimarlık lisans öğrencisi','Mimarlık yüksek lisans / doktora öğrencisi','Mezun, mimar olarak çalışıyor','Mezun, başka bir alanda','Mimarlık dışından'],S.bg.status)}
+    <label for="yr">Mimarlıkta kaç yıllık deneyimin var? (eğitim dahil)</label><input type="text" id="yr" inputmode="numeric" value="${esc(S.bg.years)}" autocomplete="off">
+    <label for="ai">Tasarım işlerinde yapay zekâ araçlarını ne sıklıkla kullanıyorsun?</label>${o('ai',['Hiç','Ayda birkaç kez','Haftada birkaç kez','Neredeyse her gün'],S.bg.ai)}
+    <label class="consent"><input type="checkbox" id="ok" ${S.ok?'checked':''}><span>Çalışma hakkında bilgilendirildim ve katılmayı kabul ediyorum.</span></label>
+    <button class="go" id="next" ${bgReady()?'':'disabled'}>Başla</button>`;}
+  if(playing())h=roundPanel(ri());
+  if(S.step===2)h=S.group==='ai'?`<h2>Düzenine bir geri bildirim</h2><div class="ai"><b>AI tarafından üretilmiş geri bildirim</b>${esc(feedback(S.p[0]))}</div><button class="go" id="next">Devam</button>`
+    :`<h2>Kısa bir ara</h2><p>Birkaç saniye nefes al. Sıradaki turda aynı görevi bir kez daha yapacaksın.</p><button class="go" id="next">Devam</button>`;
+  if(S.step===5){
+    h=`<h2>Son bir adım</h2><p>Cevaplarını göndermek için aşağıdaki düğmeye bas. Açılan formda bütün alanlar doldurulmuş olacak; sadece en alttaki <b>Gönder</b> düğmesine basman yeterli.</p>
+    <a class="go" id="send" href="${esc(formUrl())}" target="_blank" rel="noopener" style="display:block;text-align:center;line-height:48px;text-decoration:none">Cevaplarımı gönder</a>
+    <p class="hint">Formu göndermeden sayfayı kapatırsan cevapların kaydedilmez.</p>
+    <p class="note">Bu çalışma, yapay zekâ geri bildiriminin mimari kararları ve karar gerekçelerini nasıl etkilediğini araştırıyor. Katılımcıların yarısı ikinci turdan önce bir AI geri bildirimi gördü, diğer yarısı görmedi. ${S.group==='ai'?'Sen geri bildirim gören gruptaydın.':'Sen geri bildirim görmeyen gruptaydın.'} Bu yüzden, lütfen çalışmayı henüz katılmamış kişilere ayrıntısıyla anlatma. Katıldığın için teşekkürler.</p>`;}
+  PN.innerHTML=h;
+  PN.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.sel=b.dataset.r;render();});
+  PN.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.c[ri()]=+b.dataset.c;render();});
+  const ip=$('reason');if(ip)ip.oninput=()=>{S.r[ri()]=ip.value;$('next').disabled=!ready(ri());};
+  if(S.step===0){const up=()=>{S.bg.status=$('st').value;S.bg.years=$('yr').value.trim();S.bg.ai=$('ai').value;S.ok=$('ok').checked;$('next').disabled=!bgReady();};['st','ai','ok'].forEach(i=>$(i).onchange=up);$('yr').oninput=up;}
+  const nx=$('next');if(nx)nx.onclick=()=>{
+    if(playing())S.t[ri()]+=Date.now()-S.t0;
+    S.step++;S.sel=playing()?ROOMS[0]:null;S.t0=Date.now();
+    render();window.scrollTo({top:0,behavior:'smooth'});};
+  draw();
+}
+
+render();
+const ro=new ResizeObserver(draw);ro.observe($('ax'));
+}
+</script>
+
+</body></html>
