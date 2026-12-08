@@ -113,7 +113,7 @@ const P=[{
   labels:[[-2.5,-2.4,0,'Cadde'],[6.2,-7.5,6.4,'Komşu binalar, 2 kat'],[14.7,4.5,0,'Park'],[0,10.6,0,'Otopark'],[5.8,10.4,0,'giriş']]
 }];
 const BRIEF='Bu dairede iki kişi yaşıyor. Biri gece çalışıyor ve gündüz uyuyor, diğeri sabah erken kalkıp akşam eve dönüyor. Birbirlerini günde birkaç saat görüyorlar.';
-const BRIEF3='Bir yıl sonra aynı iki kişi başka bir daireye taşınıyor. Çalışma saatleri aynı.';
+const BRIEF3='Bir yıl sonra aynı iki kişi başka bir daireye taşınıyor. Çalışma saatleri aynı: biri gece çalışıyor ve gündüz uyuyor, diğeri sabah erken kalkıp akşam eve dönüyor. Birbirlerini günde birkaç saat görüyorlar.';
 const S={group:Math.random()<.5?'ai':'kontrol',step:0,sel:null,p:[{},{},{}],r:['','',''],c:[0,0,0],t:[0,0,0],t0:0,bg:{status:'',years:'',ai:''},ok:false,started:new Date().toISOString(),code:'v1-K-'+String(Math.floor(1000+Math.random()*9000))};
 const STEPS=['Bilgi','1. tur','Ara','2. tur','3. tur','Bitti'];
 const $=id=>document.getElementById(id);
@@ -200,7 +200,7 @@ function roundPanel(i){
   const lik=[1,2,3,4,5].map(n=>`<button data-c="${n}" class="${S.c[i]===n?'on':''}">${n}</button>`).join('');
   const head=['1. tur','2. tur','3. tur: yeni daire'][i];
   const intro=i===1?'<p>Aynı görev, bir kez daha. İlk düzenin ekranda görünmüyor; aynısını da kurabilirsin, değiştirebilirsin de.</p>':'';
-  return `<h2>${head}</h2>${intro}<p class="brief">${i===2?BRIEF3+' '+BRIEF:BRIEF}</p>
+  return `<h2>${head}</h2>${intro}<p class="brief">${i===2?BRIEF3:BRIEF}</p>
   <div class="chips">${chips}</div><p class="hint">Bir oda seç, sonra çizimde bir bölgenin zeminine dokun. Yerleştirdiğin odaya tekrar dokunursan geri alırsın. Bir bölge boş kalacak.</p>
   <label for="reason">Bu düzenin en önemli sebebi neydi? Tek cümle.</label><input type="text" id="reason" value="${esc(S.r[i])}" autocomplete="off">
   <label>Kararından ne kadar eminsin? (1 hiç, 5 çok)</label><div class="likert">${lik}</div>
