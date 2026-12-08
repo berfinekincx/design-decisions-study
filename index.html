@@ -115,7 +115,7 @@ const P=[{
 }];
 const BRIEF='Bu dairede iki kişi yaşıyor. Biri gece çalışıyor ve gündüz uyuyor, diğeri sabah erken kalkıp akşam eve dönüyor. Birbirlerini günde birkaç saat görüyorlar.';
 const BRIEF3='Bir yıl sonra aynı iki kişi başka bir daireye taşınıyor. Çalışma saatleri aynı: biri gece çalışıyor ve gündüz uyuyor, diğeri sabah erken kalkıp akşam eve dönüyor. Birbirlerini günde birkaç saat görüyorlar.';
-const S={group:Math.random()<.5?'ai':'kontrol',step:0,sel:null,p:[{},{},{}],r:['','',''],c:[0,0,0],t:[0,0,0],t0:0,bg:{status:'',years:'',ai:''},ok:false,started:new Date().toISOString(),code:'v1-K-'+String(Math.floor(1000+Math.random()*9000))};
+const S={group:Math.random()<.5?'ai':'kontrol',step:0,sel:null,p:[{},{},{}],r:['','',''],c:[0,0,0],t:[0,0,0],t0:0,bg:{status:'',years:'',ai:'sorulmadı'},ok:false,started:new Date().toISOString(),code:'v1-K-'+String(Math.floor(1000+Math.random()*9000))};
 const STEPS=['Bilgi','1. tur','Ara','2. tur','3. tur','Bitti'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -184,7 +184,7 @@ function place(z){
   render();
 }
 const ready=i=>Object.keys(S.p[i]).length===3&&S.r[i].trim()&&S.c[i];
-const bgReady=()=>S.ok&&S.bg.status&&S.bg.ai;
+const bgReady=()=>S.ok&&S.bg.status;
 
 function roundText(i){
   return ROOMS.map(r=>r+' '+(zoneOf(S.p[i],r)||'-')).join(' | ')+' | güven '+S.c[i]+' | '+Math.round(S.t[i]/1000)+' sn | '+S.r[i].trim();
@@ -229,10 +229,9 @@ function render(){
   if(S.step===0){
     const o=(id,arr,v)=>`<select id="${id}"><option value="">Seç</option>${arr.map(a=>`<option ${a===v?'selected':''}>${a}</option>`).join('')}</select>`;
     h=`<h2>Merhaba</h2><p>Bu çalışma, mimari tasarım kararlarını incelemektedir. Bir dairenin mutfağını, salonunu ve yatak odasını yerleştireceğin üç kısa tur var. Doğru ya da yanlış cevap yok; senin yorumunu merak ediyoruz.</p>
-    <div class="hint" style="font-size:13px;line-height:1.5"><p><b>Çalışmanın adı:</b> Yapay Zekâ Geri Bildiriminin Mimari Tasarım Kararlarına Etkisi: Küçük Ölçekli Bir Pilot Çalışma</p><p><b>Araştırmacı:</b> Berfin Ekinci, Özyeğin Üniversitesi Mimarlık Doktora Programı (berfin.ekinci@ozu.edu.tr)</p><p><b>Süre:</b> Yaklaşık 10 dakika.</p><p><b>Toplanan bilgiler:</b> Yerleşimlerin, kısa gerekçelerin, kararından ne kadar emin olduğun ve her turun süresi; ayrıca öğrenci ya da mezun olup olmadığın, deneyim yılın ve yapay zekâ araçlarını kullanma sıklığın. Adın, e-posta adresin ya da kimliğini belirleyen başka bir bilgi toplanmaz; cevapların rastgele bir kodla kaydedilir.</p><p><b>Verilerin kullanımı:</b> Cevaplar yalnızca bu çalışmada kullanılır ve çalışma tamamlandıktan sonra en geç bir yıl içinde silinir.</p><p><b>Gönüllülük:</b> Katılım tamamen gönüllüdür. İstediğin an sayfayı kapatarak çıkabilirsin; sondaki formu göndermeden çıkarsan hiçbir cevabın kaydedilmez.</p><p><b>Riskler:</b> Çalışma bilinen bir risk içermemektedir.</p></div>
+    <div class="hint" style="font-size:13px;line-height:1.5"><p><b>Çalışmanın adı:</b> Mimari Tasarım Kararları Üzerine Küçük Ölçekli Bir Pilot Çalışma</p><p><b>Araştırmacı:</b> Berfin Ekinci, Özyeğin Üniversitesi Mimarlık Doktora Programı (berfin.ekinci@ozu.edu.tr)</p><p><b>Süre:</b> Yaklaşık 10 dakika.</p><p><b>Gizlilik:</b> Adın, e-posta adresin ya da kimliğini belirleyen başka bir bilgi toplanmaz; cevapların rastgele bir kodla kaydedilir.</p><p><b>Verilerin kullanımı:</b> Cevaplar yalnızca bu çalışmada kullanılır ve çalışma tamamlandıktan sonra en geç bir yıl içinde silinir.</p><p><b>Gönüllülük:</b> Katılım tamamen gönüllüdür. İstediğin an sayfayı kapatarak çıkabilirsin; sondaki Gönder düğmesine basmadan çıkarsan hiçbir cevabın kaydedilmez.</p><p><b>Riskler:</b> Çalışma bilinen bir risk içermemektedir.</p></div>
     <label for="st">Şu an</label>${o('st',['Mimarlık lisans öğrencisi','Mimarlık yüksek lisans / doktora öğrencisi','Mezun, mimar olarak çalışıyor','Mezun, başka bir alanda'],S.bg.status)}
     <label for="yr">Mimarlıkta kaç yıllık deneyimin var? (eğitim dahil)</label><input type="text" id="yr" inputmode="numeric" value="${esc(S.bg.years)}" autocomplete="off">
-    <label for="ai">Tasarım işlerinde yapay zekâ araçlarını ne sıklıkla kullanıyorsun?</label>${o('ai',['Hiç','Ayda birkaç kez','Haftada birkaç kez','Neredeyse her gün'],S.bg.ai)}
     <label class="consent"><input type="checkbox" id="ok" ${S.ok?'checked':''}><span>Çalışma hakkında bilgilendirildim, 18 yaşını doldurdum ve katılmayı gönüllü olarak kabul ediyorum.</span></label>
     <button class="go" id="next" ${bgReady()?'':'disabled'}>Başla</button>`;}
   if(playing())h=roundPanel(ri());
@@ -247,12 +246,12 @@ function render(){
     <button class="go" id="submit">Tekrar dene</button>
     <p class="hint">Yine olmazsa <a href="${esc(formUrl())}" target="_blank" rel="noopener">bu formu aç</a> ve en alttaki Gönder'e bas; alanlar doldurulmuş olacak.</p>`;
     else h=`<h2>Teşekkürler</h2><p>Cevapların kaydedildi.</p>
-    <p class="note"><b>Çalışma hakkında:</b> Bu çalışma, yapay zekâ geri bildiriminin mimari kararları ve karar gerekçelerini nasıl etkilediğini araştırıyor. Katılımcıların yarısı ikinci turdan önce bir AI geri bildirimi gördü, diğer yarısı görmedi. ${S.group==='ai'?'Sen geri bildirim gören gruptaydın.':'Sen geri bildirim görmeyen gruptaydın.'} Bu yüzden, lütfen çalışmayı henüz katılmamış kişilere ayrıntısıyla anlatma. Sorun ya da soruların için: berfin.ekinci@ozu.edu.tr. Katıldığın için teşekkürler.</p>`;}
+    <p class="note"><b>Çalışma hakkında:</b> Bu çalışma, yapay zekâ geri bildiriminin mimari kararları ve karar gerekçelerini nasıl etkilediğini araştırıyor. Katılımcıların yarısı ikinci turdan önce bir AI geri bildirimi gördü, diğer yarısı görmedi. ${S.group==='ai'?'Sen geri bildirim gören gruptaydın.':'Sen geri bildirim görmeyen gruptaydın.'} Her turda ne kadar süre düşündüğün de kaydedildi. Lütfen çalışmayı henüz katılmamış kişilere ayrıntısıyla anlatma. Sorun ya da soruların için: berfin.ekinci@ozu.edu.tr. Katıldığın için teşekkürler.</p>`;}
   PN.innerHTML=h;
   PN.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.sel=b.dataset.r;render();});
   PN.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.c[ri()]=+b.dataset.c;render();});
   const ip=$('reason');if(ip)ip.oninput=()=>{S.r[ri()]=ip.value;$('next').disabled=!ready(ri());};
-  if(S.step===0){const up=()=>{S.bg.status=$('st').value;S.bg.years=$('yr').value.trim();S.bg.ai=$('ai').value;S.ok=$('ok').checked;$('next').disabled=!bgReady();};['st','ai','ok'].forEach(i=>$(i).onchange=up);$('yr').oninput=up;}
+  if(S.step===0){const up=()=>{S.bg.status=$('st').value;S.bg.years=$('yr').value.trim();S.ok=$('ok').checked;$('next').disabled=!bgReady();};['st','ok'].forEach(i=>$(i).onchange=up);$('yr').oninput=up;}
   const sb=$('submit');if(sb)sb.onclick=submitForm;
   const nx=$('next');if(nx)nx.onclick=()=>{
     if(playing())S.t[ri()]+=Date.now()-S.t0;
