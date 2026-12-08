@@ -225,7 +225,7 @@ function render(){
     <button class="go" id="next" ${bgReady()?'':'disabled'}>Başla</button>`;}
   if(playing())h=roundPanel(ri());
   if(S.step===2)h=S.group==='ai'?`<h2>Düzenine bir geri bildirim</h2><div class="ai"><b>AI tarafından üretilmiş geri bildirim</b>${esc(feedback(S.p[0]))}</div><button class="go" id="next">Devam</button>`
-    :`<h2>Kısa bir ara</h2><p>Birkaç saniye nefes al. Sıradaki turda aynı görevi bir kez daha yapacaksın.</p><button class="go" id="next">Devam</button>`;
+    :`<h2>2. tura geçmeden önce</h2><p>Sıradaki turda aynı dairede aynı görevi bir kez daha yapacaksın.</p><button class="go" id="next">Devam</button>`;
   if(S.step===5){
     h=`<h2>Son bir adım</h2><p>Cevaplarını göndermek için aşağıdaki düğmeye bas. Açılan formda bütün alanlar doldurulmuş olacak; sadece en alttaki <b>Gönder</b> düğmesine basman yeterli.</p>
     <a class="go" id="send" href="${esc(formUrl())}" target="_blank" rel="noopener" style="display:block;text-align:center;line-height:48px;text-decoration:none">Cevaplarımı gönder</a>
