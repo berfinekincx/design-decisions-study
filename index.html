@@ -19,6 +19,7 @@ h1{font:700 clamp(30px,4vw,44px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;m
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--panel)}
 .seg button{border:0;background:none;font:500 14px Inter;color:var(--mute);padding:8px 12px;border-radius:7px;cursor:pointer}
 .seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.grid.end{grid-template-columns:minmax(0,1fr);max-width:640px}
 .grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;margin-top:18px;align-items:start}
 .fig{position:relative;height:min(62vw,600px);min-height:320px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -52,7 +53,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;color:var(--mute)}
 .chg{color:var(--red);font-weight:600}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.fig{height:82vw;min-height:0}}
 .consent{display:flex;gap:10px;align-items:flex-start;margin:12px 0}.consent input{width:22px;height:22px;margin-top:2px;flex:none}
 select{width:100%;font:16px Inter;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 textarea{width:100%;font:14px/1.4 ui-monospace,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:140px}
@@ -64,8 +65,8 @@ textarea{width:100%;font:14px/1.4 ui-monospace,monospace;padding:10px;border:1px
 <div class="band">
   <h1>Oda yerleşim çalışması</h1>
   <p class="sub">Mimari kararlar üzerine kısa bir doktora çalışması. Üç kısa tur, yaklaşık 8 ile 10 dakika.</p>
-  <div class="grid">
-    <div>
+  <div class="grid" id="grid">
+    <div id="figcol">
       <p class="ptag" id="ptag"></p>
       <div class="fig"><svg id="ax" role="img" aria-label="Dairenin aksonometrik çizimi"></svg></div>
       <p class="hint">Daire pencere hizasından kesilmiş, yukarıdan bakılıyor. Mavi çizgiler pencere, duvardaki boşluklar kapı. Bütün bölgeler yaklaşık 22 m² ve hepsine ortadaki holden girilir.</p>
@@ -133,6 +134,7 @@ const FB={"ABC": "Yatak odasının (C) mutfakla (A) ortak duvarı olması, günd
 function feedback(pl){return FB[zoneOf(pl,'Mutfak')+zoneOf(pl,'Salon')+zoneOf(pl,'Yatak odası')]||'';}
 
 function draw(){
+  if(S.step===5)return;
   const s=$('ax'),pp=plan(),W=s.clientWidth,H=s.clientHeight,c=Math.cos(Math.PI/6);
   const raw=(x,y,z)=>[(x-y)*c,(x+y)*.5-z];
   const pts=[[-6,-10,0],[17,-10,0],[17,15,0],[-6,15,0],[2,-9,9],[20,10,3],[8,22,5],[-7,12,3]].map(p=>raw(...p));
@@ -170,7 +172,7 @@ function draw(){
   const sp=[[20,10,3],[8,22,5],[-7,12,3]].map(p=>XY(...p));
   const cx=2*sp[1][0]-(sp[0][0]+sp[2][0])/2,cy=2*sp[1][1]-(sp[0][1]+sp[2][1])/2;
   g+=`<path d="M${sp[0][0]} ${sp[0][1]} Q ${cx} ${cy} ${sp[2][0]} ${sp[2][1]}" fill="none" stroke="var(--sun)" stroke-width="2" stroke-dasharray="5 6"/>`;
-  [[0,'sabah (doğu)'],[1,'öğle (güney)'],[2,'akşam (batı)']].forEach(([i,l])=>{const[a,b]=sp[i];g+=`<circle cx="${a}" cy="${b}" r="7" fill="var(--sun)"/><text x="${a}" y="${b+22}" text-anchor="middle" font-size="12" fill="var(--sun)" font-weight="600">${l}</text>`;});
+  [[0,'sabah (doğu)'],[1,'öğle (güney)'],[2,'akşam (batı)']].forEach(([i,l])=>{const[a,b]=sp[i];g+=`<circle cx="${a}" cy="${b}" r="7" fill="var(--sun)"/><text x="${i===2?a-6:i===0?a+6:a}" y="${i===2?b-14:b+22}" text-anchor="${i===2?'start':i===0?'end':'middle'}" font-size="12" fill="var(--sun)" font-weight="600">${l}</text>`;});
   const[na,nb]=XY(16,-7.5),[nc,nd]=XY(16,-10);
   g+=`<line x1="${na}" y1="${nb}" x2="${nc}" y2="${nd}" stroke="var(--ink)" stroke-width="2" marker-end="url(#ar)"/><text x="${nc+6}" y="${nd-4}" font-size="14" font-weight="700" fill="var(--ink)">K</text>`;
   s.innerHTML=`<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--ink)"/></marker></defs><style>text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:Inter,sans-serif}</style>`+g;
@@ -222,7 +224,7 @@ function roundPanel(i){
 }
 
 function render(){
-  const pp=plan();
+  const pp=plan(),END=S.step===5;$('figcol').hidden=END;$('grid').classList.toggle('end',END);
   $('ptag').textContent=pp.name+(S.step===4?' · aynı kişiler, yeni ev':'');
   $('steps').innerHTML=STEPS.map((t,i)=>`<span class="${i===S.step?'on':i<S.step?'done':''}">${t}</span>`).join('');
   const PN=$('panel');let h='';
