@@ -114,7 +114,7 @@ const P=[{
 }];
 const BRIEF='Bu dairede iki kişi yaşıyor. Biri gece çalışıyor ve gündüz uyuyor, diğeri sabah erken kalkıp akşam eve dönüyor. Birbirlerini günde birkaç saat görüyorlar.';
 const BRIEF3='Bir yıl sonra aynı iki kişi başka bir daireye taşınıyor. Çalışma saatleri aynı.';
-const S={group:Math.random()<.5?'ai':'kontrol',step:0,sel:null,p:[{},{},{}],r:['','',''],c:[0,0,0],t:[0,0,0],t0:0,bg:{status:'',years:'',ai:''},ok:false,started:new Date().toISOString(),code:'K-'+String(Math.floor(1000+Math.random()*9000))};
+const S={group:Math.random()<.5?'ai':'kontrol',step:0,sel:null,p:[{},{},{}],r:['','',''],c:[0,0,0],t:[0,0,0],t0:0,bg:{status:'',years:'',ai:''},ok:false,started:new Date().toISOString(),code:'v1-K-'+String(Math.floor(1000+Math.random()*9000))};
 const STEPS=['Bilgi','1. tur','Ara','2. tur','3. tur','Bitti'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -127,16 +127,9 @@ const adj=(pp,a,b)=>pp.adj.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLScCX_gAwxp4x0LITWdwJhMyoAdgeneCxlfO2elfXfhSqgVlzg/viewform';
 const EN={code:1410088474,group:1334431400,status:139976036,years:1557788,ai:770448625,r:[136735830,908922641,2067708935]};
 
-function feedback(pl){
-  const k=zoneOf(pl,'Mutfak'),s=zoneOf(pl,'Salon'),y=zoneOf(pl,'Yatak odası');
-  if(y==='C'&&s!=='C')return 'Bahçeye bakan, sokaktan en uzak bölgeyi uyumak için kullanıyorsun. İki kişinin birlikte geçirebildiği birkaç saat, bahçeyi hiç görmeyen bir salonda geçecek.';
-  if(s==='C'&&(y==='A'||y==='B'))return 'Yatak odası sokak cephesinde. Gündüz uyuyan biri için sokağın en kalabalık saatleri, tam da uyku saatleri olacak.';
-  if(y==='D')return 'Yatak odası girişe ve otoparka bitişik. Akşam eve dönen kişinin sesleri ve gündüz araç trafiği, uyuyan kişiye doğrudan ulaşır.';
-  if(adj(P[0],k,y))return 'Yatak odası mutfakla duvar paylaşıyor. Sabah erken kalkan kişi kahvaltı hazırlarken, gündüz uyuyan kişinin uykusu bölünebilir.';
-  if(k==='C')return 'Bahçeye bakan, evin en sessiz ve güneşli bölgesini mutfağa ayırdın. İki kişinin birlikte geçirebildiği birkaç saatin çoğu ise salonda geçecek.';
-  if(!pl.C)return 'Bahçeye bakan bölge boş kalıyor. Bu iki kişinin evde en çok neye ihtiyacı olduğunu yeniden düşünmek isteyebilirsin.';
-  return 'Mutfak ile salon arasında hol var. Sabah erken kalkan kişi kahvaltısını hazırlarken, gece çalışan kişi uyumadan önce aynı ortak alanlardan geçecek.';
-}
+// Gerçek ChatGPT cevapları (24 düzen, değiştirilmeden). Anahtar: Mutfak+Salon+Yatak odası bölgeleri.
+const FB={"ABC": "Yatak odasının (C) mutfakla (A) ortak duvarı olması, gündüz uyuyan kişinin mutfaktaki günlük faaliyetlerden kaynaklanan sesler nedeniyle rahatsız olmasına yol açabilir.", "ABD": "Yatak odasının girişe ve otoparka yakın olması, gece çalışan kişinin gündüz uyurken dışarıdan gelen seslerden rahatsız olmasına neden olabilir.", "ACB": "Yatak odasının kuzeyde sokağa ve doğuda sabah güneşine açık olması, gece çalışan kişinin gündüz uyku kalitesini olumsuz etkileyebilir.", "ACD": "Yatak odasının girişe ve otoparka yakın olması, gündüz uyuyan kullanıcının dışarıdan ve eve giriş çıkışlardan kaynaklanan gürültü nedeniyle rahatsız olmasına yol açabilir.", "ADB": "Yatak odasının salonla ortak duvar paylaşması, farklı çalışma ve uyku saatleri nedeniyle sorun yaratabilir. Salondaki günlük aktiviteler, gündüz uyuyan kişinin dinlenmesini zorlaştırabilir.", "ADC": "Yatak odasının mutfakla ortak duvar paylaşması, gece çalışan kişinin gündüz uykusunun mutfaktaki sesler nedeniyle bölünmesine yol açabilir.", "BAC": "Yatak odasının salonla ortak duvar paylaşması, farklı çalışma saatlerine sahip iki kullanıcı için sorun yaratabilir. Salondaki günlük aktiviteler, gündüz uyuyan kişinin dinlenmesini zorlaştırabilir.", "BAD": "Yatak odasının girişe ve otoparka yakın olması, gündüz uyuyan kişinin dışarıdan ve ev içindeki hareketlilikten kaynaklanan gürültüye maruz kalmasına neden olabilir.", "BCA": "Yatak odasının salonla ortak duvar paylaşması, gece çalışan kişinin gündüz uykusunun evdeki günlük yaşam seslerinden etkilenmesine neden olabilir.", "BCD": "Yatak odasının (D) otoparka ve girişe yakın olması, gündüz uyuyan kişinin dışarıdan gelen sesler nedeniyle dinlenmesini zorlaştırabilir.", "BDA": "Yatak odasının mutfak ve salonla ortak duvarının olmaması, gece çalışan kişinin gündüz uyuması açısından avantajlı. Ancak kuzeydeki sokaktan gelen gürültü gündüz uykusunu olumsuz etkileyebilir.", "BDC": "Yatak odasının mutfak ve salonla ortak duvarının olmaması, gündüz uyuyan kişinin ev içindeki günlük aktivitelerden daha az etkilenmesini sağlayabilir.", "CAB": "Yatak odasının B bölgesinde olması, sabah güneşi ve sokak gürültüsü nedeniyle gece çalışan kişinin gündüz uykusunu olumsuz etkileyebilir.", "CAD": "Yatak odasının (D) girişe ve otoparka yakın olması, gündüz uyuyan kişinin dışarıdan gelen sesler nedeniyle uykusunun bölünmesine yol açabilir.", "CBA": "Yatak odasının mutfakla ortak duvar paylaşması, gece çalışan kişinin gündüz uykusunun mutfaktaki günlük faaliyetler ve sesler nedeniyle bölünmesine yol açabilir.", "CBD": "Yatak odasının (D) otoparka ve bina girişine yakın olması, gece çalışan kişinin gündüz uykusunun dışarıdan gelen sesler nedeniyle bölünmesine yol açabilir.", "CDA": "Yatak odasının mutfakla ortak duvar paylaşması, gece çalışan kişinin gündüz uykusunun mutfaktaki günlük faaliyetlerden kaynaklanan sesler nedeniyle bölünmesine yol açabilir.", "CDB": "Yatak odasının (B) hem sokağa bakması hem de salonla ortak duvar paylaşması, gece çalışan kişinin gündüz uyurken gürültüden etkilenmesine neden olabilir.", "DAB": "Yatak odasının mutfakla ortak duvar paylaşması, farklı çalışma saatleri olan iki kullanıcı için sorun yaratabilir. Mutfaktaki günlük aktiviteler, gündüz uyuyan kişinin dinlenmesini olumsuz etkileyebilir.", "DAC": "Yatak odasının salonla ortak duvar paylaşması, gündüz uyuyan kişinin diğer kullanıcının salondaki aktivitelerinden kaynaklanan sesler nedeniyle rahatsız olmasına yol açabilir.", "DBA": "Yatak odasının kuzeyde sokağa bakması, gece çalışan kişinin gündüz uyumasını sokak gürültüsü nedeniyle zorlaştırabilir.", "DBC": "Yatak odasının güney ve batıya bakması, gündüz uyuyan kullanıcı için yoğun güneş ışığı nedeniyle sorun oluşturabilir. Bu nedenle yatak odasında ışık kontrolü özellikle önemlidir.", "DCA": "Yatak odasının salonla ortak duvar paylaşması, gece çalışan ve gündüz uyuyan kişinin salon kullanımından kaynaklanan sesler nedeniyle rahatsız olmasına yol açabilir.", "DCB": "Yatak odasının mutfakla ortak duvar paylaşması, gece çalışan kişinin gündüz uykusunun mutfaktaki günlük faaliyetlerden kaynaklanan seslerle bölünmesine neden olabilir."};
+function feedback(pl){return FB[zoneOf(pl,'Mutfak')+zoneOf(pl,'Salon')+zoneOf(pl,'Yatak odası')]||'';}
 
 function draw(){
   const s=$('ax'),pp=plan(),W=s.clientWidth,H=s.clientHeight,c=Math.cos(Math.PI/6);
@@ -154,7 +147,7 @@ function draw(){
     dashV:(x,y0,y1)=>{let g='';for(let y=y0+.5;y<y1;y+=2.2){const[a,b]=XY(x,y),[c2,d]=XY(x,y+1.1);g+=`<line x1="${a}" y1="${b}" x2="${c2}" y2="${d}" stroke="var(--bg)" stroke-width="2"/>`;}return g;},
     windows:(x0,y,fl,n)=>{let g='';for(let i=0;i<n;i++)for(let f=0;f<fl;f++)g+=poly([[x0+.8+i*2.3,y,f*3+1],[x0+2+i*2.3,y,f*3+1],[x0+2+i*2.3,y,f*3+2.2],[x0+.8+i*2.3,y,f*3+2.2]],'var(--be)','stroke="var(--ws)"');return g;}
   };
-  const pl=S.step===0?{}:S.step===5?S.p[1]:(S.p[ri()]||{}),click=playing();
+  const pl=S.step===0?{}:S.step===2?S.p[0]:S.step===5?S.p[1]:(S.p[ri()]||{}),click=playing();
   let g=q.quad(-6,-10,23,25,'var(--ground)')+pp.context(q);
   g+=q.quad(0,0,12,9,'var(--floor)');
   for(const z in pp.zones){const[x,y,w,d]=pp.zones[z];g+=q.quad(x,y,w,d,pl[z]?'var(--blueT)':'var(--floor)',0,`data-z="${z}" style="cursor:${click?'pointer':'default'}"`);}
@@ -168,7 +161,7 @@ function draw(){
   g+=pp.front(q);
   const txt=(x,y,z,t,size=13,fill='var(--mute)',wt=400,extra='')=>{const[a,b]=XY(x,y,z);return `<text x="${a}" y="${b}" text-anchor="middle" font-size="${size}" font-weight="${wt}" fill="${fill}" ${extra}>${t}</text>`};
   for(const z in pp.zones){const[x,y,w,d]=pp.zones[z],room=pl[z];
-    g+=txt(x+w/2,y+d/2,0,z,room?13:20,room?'var(--mute)':'var(--ink)',700,'style="pointer-events:none"');
+    g+=txt(x+w/2,y+d/2-(room?1.6:0),0,z,room?13:20,room?'var(--mute)':'var(--ink)',700,'style="pointer-events:none"');
     if(room)g+=txt(x+w/2,y+d/2+1.1,0,esc(room),16,'var(--blue)',700,'style="pointer-events:none"');}
   for(const f in pp.fix){const[x,y,w,d]=pp.fix[f];g+=txt(x+w/2,y+d/2,0,f,12);}
   for(const[x,y,z,l]of pp.labels)g+=txt(x,y,z,l);
@@ -221,12 +214,12 @@ function render(){
   const PN=$('panel');let h='';
   if(S.step===0){
     const o=(id,arr,v)=>`<select id="${id}"><option value="">Seç</option>${arr.map(a=>`<option ${a===v?'selected':''}>${a}</option>`).join('')}</select>`;
-    h=`<h2>Merhaba</h2><p>Bu çalışmada bir dairenin odalarını yerleştireceksin. Üç kısa tur var; doğru ya da yanlış cevap yok, senin yorumunu merak ediyoruz.</p>
-    <p class="hint">Cevapların adın olmadan, bir katılımcı koduyla kaydedilir ve yalnızca bu çalışmada kullanılır. İstediğin an sayfayı kapatıp çıkabilirsin; bitirmeden çıkarsan hiçbir şey kaydedilmez.</p>
+    h=`<h2>Merhaba</h2><p>Bu çalışma, mimari tasarım kararlarını incelemektedir. Bir dairenin mutfağını, salonunu ve yatak odasını yerleştireceğin üç kısa tur var. Doğru ya da yanlış cevap yok; senin yorumunu merak ediyoruz.</p>
+    <div class="hint" style="font-size:13px;line-height:1.5"><p><b>Çalışmanın adı:</b> Yapay Zekâ Geri Bildiriminin Mimari Tasarım Kararlarına Etkisi: Küçük Ölçekli Bir Pilot Çalışma</p><p><b>Araştırmacı:</b> Berfin Ekinci, Özyeğin Üniversitesi Mimarlık Doktora Programı (berfin.ekinci@ozu.edu.tr)</p><p><b>Süre:</b> Yaklaşık 10 dakika.</p><p><b>Toplanan bilgiler:</b> Yerleşimlerin, kısa gerekçelerin, kararından ne kadar emin olduğun ve her turun süresi; ayrıca öğrenci ya da mezun olup olmadığın, deneyim yılın ve yapay zekâ araçlarını kullanma sıklığın. Adın, e-posta adresin ya da kimliğini belirleyen başka bir bilgi toplanmaz; cevapların rastgele bir kodla kaydedilir.</p><p><b>Verilerin kullanımı:</b> Cevaplar yalnızca bu çalışmada kullanılır ve çalışma tamamlandıktan sonra en geç bir yıl içinde silinir.</p><p><b>Gönüllülük:</b> Katılım tamamen gönüllüdür. İstediğin an sayfayı kapatarak çıkabilirsin; sondaki formu göndermeden çıkarsan hiçbir cevabın kaydedilmez.</p><p><b>Riskler:</b> Çalışma bilinen bir risk içermemektedir.</p></div>
     <label for="st">Şu an</label>${o('st',['Mimarlık lisans öğrencisi','Mimarlık yüksek lisans / doktora öğrencisi','Mezun, mimar olarak çalışıyor','Mezun, başka bir alanda','Mimarlık dışından'],S.bg.status)}
     <label for="yr">Mimarlıkta kaç yıllık deneyimin var? (eğitim dahil)</label><input type="text" id="yr" inputmode="numeric" value="${esc(S.bg.years)}" autocomplete="off">
     <label for="ai">Tasarım işlerinde yapay zekâ araçlarını ne sıklıkla kullanıyorsun?</label>${o('ai',['Hiç','Ayda birkaç kez','Haftada birkaç kez','Neredeyse her gün'],S.bg.ai)}
-    <label class="consent"><input type="checkbox" id="ok" ${S.ok?'checked':''}><span>Çalışma hakkında bilgilendirildim ve katılmayı kabul ediyorum.</span></label>
+    <label class="consent"><input type="checkbox" id="ok" ${S.ok?'checked':''}><span>Çalışma hakkında bilgilendirildim, 18 yaşını doldurdum ve katılmayı gönüllü olarak kabul ediyorum.</span></label>
     <button class="go" id="next" ${bgReady()?'':'disabled'}>Başla</button>`;}
   if(playing())h=roundPanel(ri());
   if(S.step===2)h=S.group==='ai'?`<h2>Düzenine bir geri bildirim</h2><div class="ai"><b>AI tarafından üretilmiş geri bildirim</b>${esc(feedback(S.p[0]))}</div><button class="go" id="next">Devam</button>`
@@ -235,7 +228,7 @@ function render(){
     h=`<h2>Son bir adım</h2><p>Cevaplarını göndermek için aşağıdaki düğmeye bas. Açılan formda bütün alanlar doldurulmuş olacak; sadece en alttaki <b>Gönder</b> düğmesine basman yeterli.</p>
     <a class="go" id="send" href="${esc(formUrl())}" target="_blank" rel="noopener" style="display:block;text-align:center;line-height:48px;text-decoration:none">Cevaplarımı gönder</a>
     <p class="hint">Formu göndermeden sayfayı kapatırsan cevapların kaydedilmez.</p>
-    <p class="note">Bu çalışma, yapay zekâ geri bildiriminin mimari kararları ve karar gerekçelerini nasıl etkilediğini araştırıyor. Katılımcıların yarısı ikinci turdan önce bir AI geri bildirimi gördü, diğer yarısı görmedi. ${S.group==='ai'?'Sen geri bildirim gören gruptaydın.':'Sen geri bildirim görmeyen gruptaydın.'} Bu yüzden, lütfen çalışmayı henüz katılmamış kişilere ayrıntısıyla anlatma. Katıldığın için teşekkürler.</p>`;}
+    <p class="note">Bu çalışma, yapay zekâ geri bildiriminin mimari kararları ve karar gerekçelerini nasıl etkilediğini araştırıyor. Katılımcıların yarısı ikinci turdan önce bir AI geri bildirimi gördü, diğer yarısı görmedi. ${S.group==='ai'?'Sen geri bildirim gören gruptaydın.':'Sen geri bildirim görmeyen gruptaydın.'} Bu yüzden, lütfen çalışmayı henüz katılmamış kişilere ayrıntısıyla anlatma. Sorun ya da soruların için: berfin.ekinci@ozu.edu.tr. Katıldığın için teşekkürler.</p>`;}
   PN.innerHTML=h;
   PN.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.sel=b.dataset.r;render();});
   PN.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.c[ri()]=+b.dataset.c;render();});
