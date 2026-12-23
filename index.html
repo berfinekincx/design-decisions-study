@@ -116,7 +116,8 @@ const P=[{
 }];
 const BRIEF='Bu dairede iki kişi yaşıyor. Biri gece çalışıyor ve gündüz uyuyor, diğeri sabah erken kalkıp akşam eve dönüyor. Birbirlerini günde birkaç saat görüyorlar.';
 const BRIEF3='Bir yıl sonra aynı iki kişi başka bir daireye taşınıyor. Çalışma saatleri aynı: biri gece çalışıyor ve gündüz uyuyor, diğeri sabah erken kalkıp akşam eve dönüyor. Birbirlerini günde birkaç saat görüyorlar.';
-const S={group:Math.random()<.5?'ai':'kontrol',step:0,sel:null,p:[{},{},{}],r:['','',''],c:[0,0,0],t:[0,0,0],t0:0,bg:{status:'',years:'',ai:'sorulmadı'},ok:false,started:new Date().toISOString(),code:'v1-K-'+String(Math.floor(1000+Math.random()*9000))};
+// 23 Aralık: ilk 19 katılımcı rastgele atandı (13 AI, 6 kontrol); dengelemek için bundan sonrakiler kontrol grubuna, kodları v2- ile başlıyor.
+const S={group:'kontrol',step:0,sel:null,p:[{},{},{}],r:['','',''],c:[0,0,0],t:[0,0,0],t0:0,bg:{status:'',years:'',ai:'sorulmadı'},ok:false,started:new Date().toISOString(),code:'v2-K-'+String(Math.floor(1000+Math.random()*9000))};
 const STEPS=['Bilgi','1. tur','Ara','2. tur','3. tur','Bitti'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
